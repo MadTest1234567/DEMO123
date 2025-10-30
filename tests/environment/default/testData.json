@@ -1,0 +1,14 @@
+{
+    "test_flipkart_search_add_iphone17_to_cart": {
+        "url": "https://www.flipkart.com",
+        "search_query": "Iphone 17",
+        "search_suggestion_xpath": "html/body/div[1]/div/div[1]/div/div/div/div/div/div/div/div/div/div[1]/div/div/header/div[1]/div[2]/form/ul/li[4]/div/a/div[2]",
+        "product_1_xpath": "html/body/div/div/div[3]/div[1]/div[2]/div[2]/div/div/div/a/div[2]/div[1]/div[1]",
+        "product_2_xpath": "html/body/div/div/div[3]/div[1]/div[2]/div[3]/div/div/div/a/div[2]/div[1]/div[1]",
+        "add_to_cart_btn_xpath_1": "html/body/div[1]/div/div[3]/div[1]/div[1]/div[2]/div/ul/li[1]/button",
+        "add_to_cart_btn_xpath_2": "html/body/div[1]/div/div[3]/div[1]/div[1]/div[2]/div/ul/li[1]/button",
+        "cart_url": "https://www.flipkart.com/viewcart?exploreMode=true&preference=FLIPKART",
+        "product_1_url": "https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itmcfa57eff7729c?pid=MOBHFN6YNAG4ZTHS&lid=LSTMOBHFN6YNAG4ZTHSWUQQUI&marketplace=FLIPKART&q=iphone+17&store=tyy%2F4io&srno=s_1_1&otracker=AS_Query_OrganicAutoSuggest_4_9_na_na_na&otracker1=AS_Query_OrganicAutoSuggest_4_9_na_na_na&fm=organic&iid=acfd633c-6b75-42fd-af06-a73f3f9fdc61.MOBHFN6YNAG4ZTHS.SEARCH&ppt=hp&ppn=homepage&ssid=mlv6aq09a80000001761032998294&qH=c9eeb2d6cc488f0b",
+        "product_2_url": "https://www.flipkart.com/apple-iphone-17-black-256-gb/p/itm6eb39da622cdd?pid=MOBHFN6YN2HXB5HE&lid=LSTMOBHFN6YN2HXB5HER9QXGU&marketplace=FLIPKART&q=iphone+17&store=tyy%2F4io&srno=s_1_2&otracker=AS_Query_OrganicAutoSuggest_4_9_na_na_na&otracker1=AS_Query_OrganicAutoSuggest_4_9_na_na_na&fm=organic&iid=acfd633c-6b75-42fd-af06-a73f3f9fdc61.MOBHFN6YN2HXB5HE.SEARCH&ppt=hp&ppn=homepage&ssid=mlv6aq09a80000001761032998294&qH=c9eeb2d6cc488f0b"
+    }
+}

@@ -1,0 +1,186 @@
+<h1 id="python-playwright-automation-framework">Python Playwright Automation Framework</h1>
+<h2 id="features">Features</h2>
+<ul>
+<li>Pytest-based test runner</li>
+<li>Playwright for browser automation</li>
+<li>Modular test organization (one feature per file in <code>tests/testList/</code>)</li>
+<li>CI/CD ready (see <code>.github/workflows/ci.yml</code>)</li>
+<li>Dockerized for easy deployment and export</li>
+</ul>
+<h2 id="structure">Structure</h2>
+<ul>
+<li><code>tests/testList/</code>: Place each feature test in its own file (e.g., <code>login.py</code>, <code>logout.py</code>)</li>
+<li><code>utils/</code>: Playwright setup and utility functions</li>
+<li><code>conftest.py</code>: Pytest fixtures for browser management</li>
+</ul>
+<h2 id="project-file-structure">Project File Structure</h2>
+<pre><code>pythonPytest/
+├── Dockerfile
+├── pytest<span class="hljs-selector-class">.ini</span>
+├── requirements<span class="hljs-selector-class">.txt</span>
+├── README<span class="hljs-selector-class">.md</span>
+├── <span class="hljs-selector-class">.gitignore</span>
+├── .github/
+│   └── workflows/
+│       └── ci<span class="hljs-selector-class">.yml</span>
+├── tests/
+│   ├── conftest<span class="hljs-selector-class">.py</span>
+│   └── testList/
+│       ├── login<span class="hljs-selector-class">.py</span>
+│       ├── logout<span class="hljs-selector-class">.py</span>
+│       └── userRegister<span class="hljs-selector-class">.py</span>
+├── utils/
+│   ├── __init__<span class="hljs-selector-class">.py</span>
+│   └── playwright_setup<span class="hljs-selector-class">.py</span>
+└── ...
+</code></pre><h3 id="key-folders-files">Key Folders &amp; Files</h3>
+<ul>
+<li><code>tests/testList/</code>: One test script per feature (single test per file, e.g., <code>login.py</code>).</li>
+<li><code>tests/conftest.py</code>: Pytest fixtures, Allure screenshot hooks, and global test setup/teardown.</li>
+<li><code>utils/</code>: Utility modules (e.g., Playwright browser setup, custom helpers, selectors, data builders).</li>
+<li><code>utils/config.py</code>: Centralized configuration and environment variable management (loads from <code>.env</code>).</li>
+<li><code>utils/selectors.py</code>: Page selectors for maintainability and reusability.</li>
+<li><code>utils/data_builders.py</code>: Test data builders for dynamic and unique test data.</li>
+<li><code>utils/helpers.py</code>: Custom helper functions for common browser actions (e.g., login, navigation).</li>
+<li><code>.env.example</code>: Template for environment variables (copy to <code>.env</code> and edit as needed).</li>
+<li><code>.github/workflows/ci.yml</code>: GitHub Actions workflow for CI/CD.</li>
+<li><code>Dockerfile</code>: Containerizes the framework for deployment/export.</li>
+<li><code>requirements.txt</code>: Python dependencies.</li>
+<li><code>pytest.ini</code>: Pytest configuration.</li>
+<li><code>.gitignore</code>: Standard Python, Playwright, and test output ignores.</li>
+</ul>
+<h2 id="extra-features-recommendations-as-a-testing-architect-">Extra Features &amp; Recommendations (as a Testing Architect)</h2>
+<ul>
+<li><strong>Allure Reporting</strong>: Integrated with screenshot capture on failure.</li>
+<li><strong>Parallel Test Execution</strong>: Use <code>pytest -n auto</code> (add <code>pytest-xdist</code> to requirements for parallel runs).</li>
+<li><strong>Environment Management</strong>: Add a <code>config.py</code> or <code>.env</code> for URLs, credentials, and environment toggling.</li>
+<li><strong>Test Data Management</strong>: Use a <code>data/</code> folder or fixtures for test data and data builders.</li>
+<li><strong>Selectors Management</strong>: Store selectors in <code>utils/selectors.py</code> for maintainability.</li>
+<li><strong>Custom Commands/Helpers</strong>: Place reusable browser actions in <code>utils/</code> (e.g., login helpers, waiters).</li>
+<li><strong>Test Tags/Markers</strong>: Use <code>@pytest.mark.smoke</code>, <code>@pytest.mark.regression</code> for test categorization.</li>
+<li><strong>Pre/Post Hooks</strong>: Extend <code>conftest.py</code> for setup/teardown, browser context, and reporting.</li>
+<li><strong>CI/CD Ready</strong>: Out-of-the-box GitHub Actions workflow, easy to adapt for Azure DevOps, GitLab, Jenkins, etc.</li>
+<li><strong>Dockerized</strong>: Ensures consistent, reproducible test runs in any environment.</li>
+<li><strong>Exportable Reports</strong>: Allure HTML reports can be archived and shared.</li>
+<li><strong>Extensible</strong>: Add more utilities, page objects, or test types as needed.</li>
+</ul>
+<h2 id="running-tests">Running Tests</h2>
+<h3 id="locally">Locally</h3>
+<pre><code class="lang-bash">pip <span class="hljs-keyword">install</span> -r requirements.txt
+playwright <span class="hljs-keyword">install</span>
+pytest
+</code></pre>
+<h3 id="dry-run-list-all-tests-">Dry Run (list all tests)</h3>
+<pre><code class="lang-bash">pytest <span class="hljs-comment">--collect-only</span>
+</code></pre>
+<h3 id="in-docker">In Docker</h3>
+<pre><code class="lang-bash">docker build -t playwright-tests .
+docker <span class="hljs-built_in">run</span> <span class="hljs-comment">--rm playwright-tests</span>
+</code></pre>
+<h2 id="ci-cd">CI/CD</h2>
+<ul>
+<li>See <code>.github/workflows/ci.yml</code> for GitHub Actions setup.</li>
+</ul>
+<h2 id="adding-tests">Adding Tests</h2>
+<ul>
+<li>Add a new file in <code>tests/testList/</code> for each feature (e.g., <code>signup.py</code>).</li>
+<li>Each file should contain only one test function.</li>
+</ul>
+<h2 id="exporting-deployment">Exporting/Deployment</h2>
+<ul>
+<li>Use the Dockerfile to build and export the framework as a container.</li>
+</ul>
+<h2 id="allure-reporting">Allure Reporting</h2>
+<h3 id="generate-allure-results">Generate Allure Results</h3>
+<p>Run your tests and collect Allure results:</p>
+<pre><code class="lang-powershell">pytest <span class="hljs-comment">--alluredir=allure-results</span>
+</code></pre>
+<h3 id="generate-and-view-allure-html-report">Generate and View Allure HTML Report</h3>
+<p>Generate the HTML report:</p>
+<pre><code class="lang-powershell">allure <span class="hljs-keyword">generate</span> allure-results --clean -o allure-report
+</code></pre>
+<p>Open the report in your browser:</p>
+<pre><code class="lang-powershell">allure <span class="hljs-keyword">open</span> allure-<span class="hljs-keyword">report</span>
+</code></pre>
+<h3 id="screenshots-on-failure">Screenshots on Failure</h3>
+<p>Screenshots are automatically attached to the Allure report for failed tests.</p>
+<h3 id="allure-cli-installation">Allure CLI Installation</h3>
+<ul>
+<li>Download from: <a href="https://docs.qameta.io/allure/">https://docs.qameta.io/allure/</a></li>
+<li>Or use: <code>winget install Qameta.Allure</code></li>
+</ul>
+<h2 id="example-running-with-parallelism">Example: Running with Parallelism</h2>
+<pre><code class="lang-powershell">pip <span class="hljs-keyword">install</span> pytest-xdist
+pytest -n <span class="hljs-keyword">auto</span> <span class="hljs-comment">--alluredir=allure-results</span>
+</code></pre>
+<h2 id="example-using-environment-variables">Example: Using Environment Variables</h2>
+<p>Add a <code>.env</code> file or <code>config.py</code>:</p>
+<pre><code><span class="hljs-attr">BASE_URL</span>=https://example.com
+<span class="hljs-attr">LOGIN_USER</span>=testuser
+<span class="hljs-attr">LOGIN_PASS</span>=secret
+</code></pre><p>And load them in your tests or fixtures.</p>
+<h2 id="example-using-selectors-and-helpers-in-a-test">Example: Using Selectors and Helpers in a Test</h2>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> utils.selectors <span class="hljs-keyword">import</span> get_login_selectors
+<span class="hljs-keyword">from</span> utils.helpers <span class="hljs-keyword">import</span> login
+<span class="hljs-keyword">from</span> utils.config <span class="hljs-keyword">import</span> BASE_URL, LOGIN_USER, LOGIN_PASS
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">test_login</span><span class="hljs-params">(browser)</span>:</span>
+    page = browser.new_page()
+    selectors = get_login_selectors()
+    login(page, LOGIN_USER, LOGIN_PASS, selectors)
+    <span class="hljs-keyword">assert</span> <span class="hljs-string">"dashboard"</span> <span class="hljs-keyword">in</span> page.url
+    page.close()
+</code></pre>
+<h2 id="example-using-data-builders">Example: Using Data Builders</h2>
+<pre><code class="lang-python">from utils.data_builders <span class="hljs-keyword">import</span> build_user_data
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">test_user_registration</span></span>(browser):
+    user_data = build_user_data()
+    # Use user_data[<span class="hljs-string">"username"</span>], user_data[<span class="hljs-string">"password"</span>], etc. <span class="hljs-keyword">in</span> your test
+</code></pre>
+<h2 id="further-documentation-best-practices">Further Documentation &amp; Best Practices</h2>
+<h3 id="test-tagging-selective-execution">Test Tagging &amp; Selective Execution</h3>
+<ul>
+<li>Use <code>@pytest.mark.smoke</code>, <code>@pytest.mark.regression</code>, etc. to tag tests.</li>
+<li>Run only smoke tests: <code>pytest -m smoke</code></li>
+</ul>
+<h3 id="custom-pytest-plugins-hooks">Custom Pytest Plugins &amp; Hooks</h3>
+<ul>
+<li>Extend <code>conftest.py</code> for custom reporting, browser context management, or advanced hooks.</li>
+<li>Example: Add a fixture for authenticated sessions, or a hook for custom logging.</li>
+</ul>
+<h3 id="test-data-fixtures">Test Data &amp; Fixtures</h3>
+<ul>
+<li>Use <code>utils/data_builders.py</code> for dynamic data.</li>
+<li>Use <code>pytest</code> fixtures for reusable setup (e.g., user creation, login state).</li>
+</ul>
+<h3 id="page-object-model-pom-">Page Object Model (POM)</h3>
+<ul>
+<li>For large projects, create a <code>pages/</code> folder and implement Page Object classes for each page/feature.</li>
+<li>Example: <code>pages/login_page.py</code> with methods for login actions and assertions.</li>
+</ul>
+<h3 id="reporting-artifacts">Reporting &amp; Artifacts</h3>
+<ul>
+<li>Allure reports are generated with screenshots on failure.</li>
+<li>Store reports in CI artifacts for traceability.</li>
+</ul>
+<h3 id="ci-cd-integration">CI/CD Integration</h3>
+<ul>
+<li>The provided GitHub Actions workflow can be adapted for Azure DevOps, GitLab CI, Jenkins, etc.</li>
+<li>Add steps to archive Allure reports as build artifacts.</li>
+</ul>
+<h3 id="docker-environment-parity">Docker &amp; Environment Parity</h3>
+<ul>
+<li>Use the Dockerfile for local, CI, and production-like test runs.</li>
+<li>Mount a <code>.env</code> file or pass environment variables as needed.</li>
+</ul>
+<h3 id="scalability-maintenance">Scalability &amp; Maintenance</h3>
+<ul>
+<li>Keep tests atomic and independent.</li>
+<li>Use helpers and data builders to avoid duplication.</li>
+<li>Regularly refactor selectors and utilities for maintainability.</li>
+</ul>
+<h3 id="security-secrets">Security &amp; Secrets</h3>
+<ul>
+<li>Never commit real credentials or secrets. Use <code>.env</code> and secret managers in CI/CD.</li>
+</ul>

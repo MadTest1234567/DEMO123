@@ -1,0 +1,3 @@
+[32mINFO    [0m root:page_wrapper.py:8 [STEP] Open the page: https://www.flipkart.com
+[32mINFO    [0m utils.assertions:assertions.py:22 [ASSERT] Landing page URL matches expected Flipkart homepage.
+[32mINFO    [0m utils.assertions:assertions.py:22 [ASSERT] Search input visible on Flipkart homepage.
